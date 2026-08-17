@@ -1,0 +1,2334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>BUL-DON TECHNOLOGIES VENTURES</title>
+
+  <meta
+    name="description"
+    content="BUL-DON TECHNOLOGIES VENTURES - VTU, digital services, airtime, data, electricity, cable TV and education payments."
+  >
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #050b0b;
+      --card: #0b1717;
+      --card2: #0d2020;
+      --primary: #19d3c5;
+      --primary-dark: #0eaaa0;
+      --text: #ffffff;
+      --muted: #9eafaf;
+      --border: rgba(255,255,255,0.10);
+      --danger: #ff6262;
+      --success: #29df91;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    button,
+    input {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* =========================
+       NAVBAR
+    ========================= */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+
+      background: rgba(5,11,11,0.92);
+      backdrop-filter: blur(15px);
+
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      max-width: 1200px;
+      margin: auto;
+
+      min-height: 75px;
+      padding: 15px 20px;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: .5px;
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a {
+      color: #dce8e8;
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* =========================
+       BUTTONS
+    ========================= */
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+
+      padding: 12px 18px;
+
+      font-weight: 800;
+      cursor: pointer;
+
+      transition: .2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: white;
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #031111;
+    }
+
+    .btn-primary:hover {
+      background: #27e2d3;
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero {
+      max-width: 1200px;
+      min-height: 650px;
+
+      margin: auto;
+      padding: 100px 20px;
+
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-content {
+      max-width: 850px;
+    }
+
+    .badge {
+      display: inline-block;
+
+      padding: 8px 14px;
+
+      border-radius: 30px;
+
+      color: var(--primary);
+
+      background: rgba(25,211,197,0.07);
+
+      border: 1px solid rgba(25,211,197,0.25);
+
+      font-size: 12px;
+      font-weight: 800;
+
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-size: clamp(45px, 8vw, 80px);
+      line-height: 1;
+
+      margin-bottom: 25px;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      max-width: 700px;
+
+      color: var(--muted);
+
+      font-size: 18px;
+
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================
+       SECTIONS
+    ========================= */
+
+    section {
+      max-width: 1200px;
+
+      margin: auto;
+
+      padding: 90px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+
+      margin-bottom: 45px;
+    }
+
+    .section-title h2 {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+    }
+
+    /* =========================
+       SERVICES
+    ========================= */
+
+    .services {
+      display: grid;
+
+      grid-template-columns:
+        repeat(3, 1fr);
+
+      gap: 18px;
+    }
+
+    .service {
+      background:
+        linear-gradient(
+          145deg,
+          #0d2020,
+          #081313
+        );
+
+      border: 1px solid var(--border);
+
+      border-radius: 20px;
+
+      padding: 28px;
+
+      transition: .25s;
+    }
+
+    .service:hover {
+      transform: translateY(-6px);
+
+      border-color:
+        rgba(25,211,197,0.35);
+    }
+
+    .icon {
+      width: 55px;
+      height: 55px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 15px;
+
+      background:
+        rgba(25,211,197,0.10);
+
+      font-size: 25px;
+
+      margin-bottom: 20px;
+    }
+
+    .service h3 {
+      margin-bottom: 8px;
+      font-size: 20px;
+    }
+
+    .service p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* =========================
+       ABOUT
+    ========================= */
+
+    .about {
+      display: grid;
+
+      grid-template-columns:
+        1fr 1fr;
+
+      gap: 50px;
+
+      align-items: center;
+    }
+
+    .about h2 {
+      font-size: 40px;
+      margin-bottom: 18px;
+    }
+
+    .about p {
+      color: var(--muted);
+      margin-bottom: 15px;
+    }
+
+    .about-card {
+      background: var(--card);
+
+      border: 1px solid var(--border);
+
+      border-radius: 22px;
+
+      padding: 30px;
+    }
+
+    .info {
+      padding: 15px 0;
+
+      border-bottom:
+        1px solid var(--border);
+    }
+
+    .info:last-child {
+      border-bottom: none;
+    }
+
+    .info strong {
+      display: block;
+
+      color: var(--primary);
+
+      font-size: 12px;
+
+      margin-bottom: 4px;
+    }
+
+    .info span {
+      font-size: 14px;
+    }
+
+    /* =========================
+       CTA
+    ========================= */
+
+    .cta {
+      max-width: 1160px;
+
+      margin:
+        20px auto 90px;
+
+      padding: 70px 25px;
+
+      text-align: center;
+
+      background:
+        radial-gradient(
+          circle at top,
+          rgba(25,211,197,0.15),
+          transparent 55%
+        ),
+        #0b1b1b;
+
+      border:
+        1px solid
+        rgba(25,211,197,0.20);
+
+      border-radius: 25px;
+    }
+
+    .cta h2 {
+      font-size: 38px;
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      color: var(--muted);
+
+      max-width: 650px;
+
+      margin:
+        0 auto 25px;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+      border-top:
+        1px solid var(--border);
+
+      padding: 30px 20px;
+
+      text-align: center;
+
+      color: #718181;
+
+      font-size: 13px;
+    }
+
+    /* =========================
+       MODAL
+    ========================= */
+
+    .modal {
+      position: fixed;
+
+      inset: 0;
+
+      z-index: 3000;
+
+      display: none;
+
+      align-items: center;
+      justify-content: center;
+
+      padding: 20px;
+
+      background:
+        rgba(0,0,0,.78);
+
+      backdrop-filter: blur(8px);
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-card {
+      position: relative;
+
+      width: 100%;
+      max-width: 440px;
+
+      max-height: 90vh;
+
+      overflow-y: auto;
+
+      background: #0c2020;
+
+      border:
+        1px solid var(--border);
+
+      border-radius: 22px;
+
+      padding: 30px;
+
+      box-shadow:
+        0 25px 80px
+        rgba(0,0,0,.45);
+    }
+
+    .close-modal {
+      position: absolute;
+
+      top: 12px;
+      right: 17px;
+
+      background: transparent;
+
+      border: none;
+
+      color: white;
+
+      font-size: 28px;
+    }
+
+    .modal-card h2 {
+      font-size: 28px;
+
+      margin-bottom: 5px;
+    }
+
+    .modal-subtitle {
+      color: var(--muted);
+
+      font-size: 13px;
+
+      margin-bottom: 22px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+
+      font-size: 13px;
+
+      color: #dce7e7;
+
+      margin-bottom: 7px;
+    }
+
+    .form-group input {
+      width: 100%;
+
+      padding: 13px 14px;
+
+      background: #071717;
+
+      color: white;
+
+      border:
+        1px solid
+        rgba(255,255,255,.12);
+
+      border-radius: 9px;
+
+      outline: none;
+    }
+
+    .form-group input:focus {
+      border-color: var(--primary);
+    }
+
+    .form-submit {
+      width: 100%;
+
+      padding: 14px;
+
+      border: none;
+
+      border-radius: 10px;
+
+      background: var(--primary);
+
+      color: #031111;
+
+      font-weight: 900;
+
+      margin-top: 5px;
+    }
+
+    .form-submit:hover {
+      background: #27e2d3;
+    }
+
+    .switch-form {
+      text-align: center;
+
+      margin-top: 18px;
+
+      color: var(--muted);
+
+      font-size: 13px;
+    }
+
+    .switch-form button {
+      border: none;
+
+      background: none;
+
+      color: var(--primary);
+
+      font-weight: 800;
+    }
+
+    .form-message {
+      display: none;
+
+      padding: 11px;
+
+      border-radius: 9px;
+
+      margin-bottom: 15px;
+
+      font-size: 13px;
+    }
+
+    .form-message.success {
+      display: block;
+
+      background:
+        rgba(41,223,145,.10);
+
+      color: var(--success);
+    }
+
+    .form-message.error {
+      display: block;
+
+      background:
+        rgba(255,98,98,.10);
+
+      color: var(--danger);
+    }
+
+    /* =========================
+       DASHBOARD
+    ========================= */
+
+    #dashboard {
+      display: none;
+
+      min-height: 100vh;
+
+      background: var(--bg);
+    }
+
+    #dashboard.active {
+      display: block;
+    }
+
+    .dashboard-container {
+      max-width: 1200px;
+
+      margin: auto;
+
+      padding:
+        100px 20px 70px;
+    }
+
+    .dashboard-header {
+      display: flex;
+
+      justify-content:
+        space-between;
+
+      align-items: center;
+
+      gap: 15px;
+
+      margin-bottom: 35px;
+    }
+
+    .dashboard-header h2 {
+      font-size: 32px;
+    }
+
+    .dashboard-header h2 span {
+      color: var(--primary);
+    }
+
+    .dashboard-header p {
+      color: var(--muted);
+    }
+
+    .logout-btn {
+      background: transparent;
+
+      color: white;
+
+      border:
+        1px solid
+        rgba(255,255,255,.15);
+
+      border-radius: 9px;
+
+      padding: 10px 15px;
+    }
+
+    .logout-btn:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .welcome-card {
+      background:
+        linear-gradient(
+          135deg,
+          #0d2928,
+          #081515
+        );
+
+      border:
+        1px solid
+        rgba(25,211,197,.20);
+
+      border-radius: 20px;
+
+      padding: 25px;
+
+      margin-bottom: 25px;
+    }
+
+    .welcome-card h3 {
+      margin-bottom: 5px;
+    }
+
+    .welcome-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .dashboard-grid {
+      display: grid;
+
+      grid-template-columns:
+        repeat(3, 1fr);
+
+      gap: 18px;
+    }
+
+    .dashboard-card {
+      background: var(--card);
+
+      border:
+        1px solid var(--border);
+
+      border-radius: 18px;
+
+      padding: 25px;
+
+      transition: .2s;
+    }
+
+    .dashboard-card:hover {
+      border-color:
+        rgba(25,211,197,.35);
+
+      transform:
+        translateY(-3px);
+    }
+
+    .dash-icon {
+      font-size: 30px;
+    }
+
+    .dashboard-card h3 {
+      margin-top: 12px;
+
+      margin-bottom: 5px;
+    }
+
+    .dashboard-card p {
+      color: var(--muted);
+
+      font-size: 13px;
+    }
+
+    .dashboard-card button {
+      margin-top: 16px;
+
+      padding: 9px 13px;
+
+      border-radius: 8px;
+
+      border:
+        1px solid
+        rgba(25,211,197,.25);
+
+      background:
+        rgba(25,211,197,.07);
+
+      color: var(--primary);
+
+      font-weight: 700;
+    }
+
+    /* =========================
+       LOADING
+    ========================= */
+
+    .loading {
+      display: none;
+
+      position: fixed;
+
+      inset: 0;
+
+      z-index: 5000;
+
+      background:
+        rgba(5,11,11,.95);
+
+      align-items: center;
+
+      justify-content: center;
+
+      flex-direction: column;
+
+      gap: 15px;
+    }
+
+    .loading.active {
+      display: flex;
+    }
+
+    .spinner {
+      width: 45px;
+      height: 45px;
+
+      border:
+        4px solid
+        rgba(25,211,197,.20);
+
+      border-top-color:
+        var(--primary);
+
+      border-radius: 50%;
+
+      animation:
+        spin 1s linear infinite;
+    }
+
+    .loading p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media(max-width:850px) {
+
+      nav {
+        display: none;
+      }
+
+      .services {
+        grid-template-columns:
+          repeat(2, 1fr);
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard-grid {
+        grid-template-columns:
+          repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width:600px) {
+
+      .navbar {
+        padding:
+          12px 15px;
+      }
+
+      .logo {
+        font-size: 14px;
+      }
+
+      .nav-buttons .btn {
+        padding:
+          9px 10px;
+
+        font-size: 10px;
+      }
+
+      .hero {
+        min-height: 600px;
+
+        padding:
+          70px 20px;
+      }
+
+      .hero h1 {
+        font-size: 46px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .services {
+        grid-template-columns: 1fr;
+      }
+
+      .about h2 {
+        font-size: 32px;
+      }
+
+      .cta h2 {
+        font-size: 30px;
+      }
+
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .modal-card {
+        padding:
+          25px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================
+       LOADING
+  ========================== -->
+
+  <div id="loading" class="loading">
+
+    <div class="spinner"></div>
+
+    <p>
+      Connecting to BUL-DON...
+    </p>
+
+  </div>
+
+
+  <!-- =========================
+       MAIN WEBSITE
+  ========================== -->
+
+  <div id="mainWebsite">
+
+    <!-- NAVBAR -->
+
+    <header>
+
+      <div class="navbar">
+
+        <a href="#home" class="logo">
+          BUL-DON <span>TECHNOLOGIES</span>
+        </a>
+
+        <nav>
+
+          <a href="#home">
+            Home
+          </a>
+
+          <a href="#services">
+            Services
+          </a>
+
+          <a href="#about">
+            About
+          </a>
+
+          <a href="#contact">
+            Contact
+          </a>
+
+        </nav>
+
+        <div class="nav-buttons">
+
+          <button
+            class="btn btn-outline"
+            onclick="openLogin()"
+          >
+            Login
+          </button>
+
+          <button
+            class="btn btn-primary"
+            onclick="openSignup()"
+          >
+            Sign Up
+          </button>
+
+        </div>
+
+      </div>
+
+    </header>
+
+
+    <!-- HERO -->
+
+    <main id="home">
+
+      <div class="hero">
+
+        <div class="hero-content">
+
+          <div class="badge">
+            VTU • DIGITAL SERVICES • PAYMENTS • TECHNOLOGY
+          </div>
+
+          <h1>
+            Your Trusted
+            <span>Digital</span>
+            Platform.
+          </h1>
+
+          <p>
+            Welcome to
+            <strong>BUL-DON TECHNOLOGIES VENTURES</strong>.
+            Access convenient digital services including
+            airtime, data, electricity, cable TV and
+            education payments.
+          </p>
+
+          <div class="hero-buttons">
+
+            <a
+              href="#services"
+              class="btn btn-primary"
+            >
+              Explore Services
+            </a>
+
+            <button
+              class="btn btn-outline"
+              onclick="openSignup()"
+            >
+              Create Account
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+
+    <!-- SERVICES -->
+
+    <section id="services">
+
+      <div class="section-title">
+
+        <h2>
+          Our Services
+        </h2>
+
+        <p>
+          Simple and convenient digital services
+          from BUL-DON.
+        </p>
+
+      </div>
+
+
+      <div class="services">
+
+        <div class="service">
+
+          <div class="icon">
+            📶
+          </div>
+
+          <h3>
+            Mobile Data
+          </h3>
+
+          <p>
+            Buy data bundles for supported Nigerian
+            networks quickly and conveniently.
+          </p>
+
+        </div>
+
+
+        <div class="service">
+
+          <div class="icon">
+            ⚡
+          </div>
+
+          <h3>
+            Airtime
+          </h3>
+
+          <p>
+            Recharge your mobile line whenever
+            you need it.
+          </p>
+
+        </div>
+
+
+        <div class="service">
+
+          <div class="icon">
+            💡
+          </div>
+
+          <h3>
+            Electricity
+          </h3>
+
+          <p>
+            Pay supported electricity bills
+            through our digital platform.
+          </p>
+
+        </div>
+
+
+        <div class="service">
+
+          <div class="icon">
+            📺
+          </div>
+
+          <h3>
+            Cable TV
+          </h3>
+
+          <p>
+            Manage supported cable TV
+            subscriptions conveniently.
+          </p>
+
+        </div>
+
+
+        <div class="service">
+
+          <div class="icon">
+            🎓
+          </div>
+
+          <h3>
+            Education
+          </h3>
+
+          <p>
+            Access supported education-related
+            payment services.
+          </p>
+
+        </div>
+
+
+        <div class="service">
+
+          <div class="icon">
+            💳
+          </div>
+
+          <h3>
+            Digital Payments
+          </h3>
+
+          <p>
+            Convenient digital payment solutions
+            for BUL-DON customers.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section id="about">
+
+      <div class="about">
+
+        <div>
+
+          <h2>
+            Built for the
+            <span style="color:#19d3c5;">
+              Digital Future.
+            </span>
+          </h2>
+
+          <p>
+            BUL-DON TECHNOLOGIES VENTURES is a
+            technology-focused business providing
+            digital and VTU services.
+          </p>
+
+          <p>
+            Our goal is to make everyday digital
+            payments simple, convenient and reliable.
+          </p>
+
+        </div>
+
+
+        <div class="about-card">
+
+          <div class="info">
+
+            <strong>
+              BUSINESS NAME
+            </strong>
+
+            <span>
+              BUL-DON TECHNOLOGIES VENTURES
+            </span>
+
+          </div>
+
+
+          <div class="info">
+
+            <strong>
+              BUSINESS TYPE
+            </strong>
+
+            <span>
+              Technology & Digital Services
+            </span>
+
+          </div>
+
+
+          <div class="info">
+
+            <strong>
+              SERVICES
+            </strong>
+
+            <span>
+              VTU • Airtime • Data • Electricity
+              • Cable TV • Education
+            </span>
+
+          </div>
+
+
+          <div class="info">
+
+            <strong>
+              LOCATION
+            </strong>
+
+            <span>
+              Gombe, Gombe State, Nigeria
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- CTA -->
+
+    <div class="cta" id="contact">
+
+      <h2>
+        Ready to Get Started?
+      </h2>
+
+      <p>
+        Create your BUL-DON account and access
+        our digital services from one platform.
+      </p>
+
+      <button
+        class="btn btn-primary"
+        onclick="openSignup()"
+      >
+        Create Your Account
+      </button>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+      © 2026 BUL-DON TECHNOLOGIES VENTURES.
+      All rights reserved.
+
+    </footer>
+
+  </div>
+
+
+  <!-- =========================
+       CUSTOMER DASHBOARD
+  ========================== -->
+
+  <div id="dashboard">
+
+    <div class="dashboard-container">
+
+      <div class="dashboard-header">
+
+        <div>
+
+          <h2>
+            Welcome,
+            <span id="dashboardName">
+              Customer
+            </span>
+            👋
+          </h2>
+
+          <p>
+            BUL-DON Customer Portal
+          </p>
+
+        </div>
+
+
+        <button
+          class="logout-btn"
+          onclick="logoutUser()"
+        >
+          LOGOUT
+        </button>
+
+      </div>
+
+
+      <div class="welcome-card">
+
+        <h3>
+          Welcome to BUL-DON
+        </h3>
+
+        <p id="dashboardEmail">
+          Customer account
+        </p>
+
+      </div>
+
+
+      <div class="dashboard-grid">
+
+        <div class="dashboard-card">
+
+          <div class="dash-icon">
+            📶
+          </div>
+
+          <h3>
+            Buy Data
+          </h3>
+
+          <p>
+            Purchase mobile data bundles
+            from supported networks.
+          </p>
+
+          <button
+            onclick="openService('Data')"
+          >
+            Open Service
+          </button>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+          <div class="dash-icon">
+            ⚡
+          </div>
+
+          <h3>
+            Buy Airtime
+          </h3>
+
+          <p>
+            Recharge your mobile line
+            quickly and conveniently.
+          </p>
+
+          <button
+            onclick="openService('Airtime')"
+          >
+            Open Service
+          </button>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+          <div class="dash-icon">
+            💡
+          </div>
+
+          <h3>
+            Electricity
+          </h3>
+
+          <p>
+            Access supported electricity
+            payment services.
+          </p>
+
+          <button
+            onclick="openService('Electricity')"
+          >
+            Open Service
+          </button>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+          <div class="dash-icon">
+            📺
+          </div>
+
+          <h3>
+            Cable TV
+          </h3>
+
+          <p>
+            Manage supported cable TV
+            subscriptions.
+          </p>
+
+          <button
+            onclick="openService('Cable TV')"
+          >
+            Open Service
+          </button>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+          <div class="dash-icon">
+            🎓
+          </div>
+
+          <h3>
+            Education
+          </h3>
+
+          <p>
+            Access supported education
+            payment services.
+          </p>
+
+          <button
+            onclick="openService('Education')"
+          >
+            Open Service
+          </button>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+          <div class="dash-icon">
+            💳
+          </div>
+
+          <h3>
+            Payments
+          </h3>
+
+          <p>
+            Manage your BUL-DON digital
+            payment services.
+          </p>
+
+          <button
+            onclick="openService('Payments')"
+          >
+            Open Service
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       SIGN UP MODAL
+  ========================== -->
+
+  <div
+    id="signupModal"
+    class="modal"
+  >
+
+    <div class="modal-card">
+
+      <button
+        class="close-modal"
+        onclick="closeModals()"
+      >
+        ×
+      </button>
+
+      <h2>
+        Create Account
+      </h2>
+
+      <p class="modal-subtitle">
+        Register for the BUL-DON customer platform.
+      </p>
+
+
+      <div
+        id="signupMessage"
+        class="form-message"
+      ></div>
+
+
+      <form
+        id="signupForm"
+      >
+
+        <div class="form-group">
+
+          <label>
+            Full Name
+          </label>
+
+          <input
+            id="signupName"
+            type="text"
+            placeholder="Enter your full name"
+            required
+          >
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>
+            Email Address
+          </label>
+
+          <input
+            id="signupEmail"
+            type="email"
+            placeholder="Enter your email"
+            required
+          >
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>
+            Password
+          </label>
+
+          <input
+            id="signupPassword"
+            type="password"
+            minlength="6"
+            placeholder="Create a password"
+            required
+          >
+
+        </div>
+
+
+        <button
+          type="submit"
+          class="form-submit"
+        >
+          CREATE ACCOUNT
+        </button>
+
+      </form>
+
+
+      <div class="switch-form">
+
+        Already have an account?
+
+        <button
+          type="button"
+          onclick="switchToLogin()"
+        >
+          Login
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       LOGIN MODAL
+  ========================== -->
+
+  <div
+    id="loginModal"
+    class="modal"
+  >
+
+    <div class="modal-card">
+
+      <button
+        class="close-modal"
+        onclick="closeModals()"
+      >
+        ×
+      </button>
+
+      <h2>
+        Customer Login
+      </h2>
+
+      <p class="modal-subtitle">
+        Login to access BUL-DON digital services.
+      </p>
+
+
+      <div
+        id="loginMessage"
+        class="form-message"
+      ></div>
+
+
+      <form
+        id="loginForm"
+      >
+
+        <div class="form-group">
+
+          <label>
+            Email Address
+          </label>
+
+          <input
+            id="loginEmail"
+            type="email"
+            placeholder="Enter your email"
+            required
+          >
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>
+            Password
+          </label>
+
+          <input
+            id="loginPassword"
+            type="password"
+            placeholder="Enter your password"
+            required
+          >
+
+        </div>
+
+
+        <button
+          type="submit"
+          class="form-submit"
+        >
+          LOGIN
+        </button>
+
+      </form>
+
+
+      <div class="switch-form">
+
+        Don't have an account?
+
+        <button
+          type="button"
+          onclick="switchToSignup()"
+        >
+          Sign Up
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       FIREBASE
+  ========================== -->
+
+  <script type="module">
+
+    import {
+      initializeApp
+    } from
+      "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      onAuthStateChanged,
+      signOut,
+      updateProfile
+    } from
+      "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+
+    /* =========================
+       FIREBASE CONFIG
+    ========================== */
+
+    const firebaseConfig = {
+
+      apiKey:
+        "AIzaSyDijDFh_-EWYDW_myo1uvv91A7Eyz6DWxg",
+
+      authDomain:
+        "bul-don-data.firebaseapp.com",
+
+      projectId:
+        "bul-don-data",
+
+      storageBucket:
+        "bul-don-data.firebasestorage.app",
+
+      messagingSenderId:
+        "1079862887232",
+
+      appId:
+        "1:1079862887232:web:0d657be308d8ebdc0a70a5",
+
+      measurementId:
+        "G-QJ0MQLHHHV"
+    };
+
+
+    /* =========================
+       INITIALIZE FIREBASE
+    ========================== */
+
+    const app =
+      initializeApp(firebaseConfig);
+
+    const auth =
+      getAuth(app);
+
+
+    /* =========================
+       ELEMENTS
+    ========================== */
+
+    const loading =
+      document.getElementById("loading");
+
+    const mainWebsite =
+      document.getElementById("mainWebsite");
+
+    const dashboard =
+      document.getElementById("dashboard");
+
+    const dashboardName =
+      document.getElementById("dashboardName");
+
+    const dashboardEmail =
+      document.getElementById("dashboardEmail");
+
+    const signupForm =
+      document.getElementById("signupForm");
+
+    const loginForm =
+      document.getElementById("loginForm");
+
+    const signupMessage =
+      document.getElementById("signupMessage");
+
+    const loginMessage =
+      document.getElementById("loginMessage");
+
+
+    /* =========================
+       LOADING
+    ========================== */
+
+    function showLoading() {
+      loading.classList.add("active");
+    }
+
+
+    function hideLoading() {
+      loading.classList.remove("active");
+    }
+
+
+    /* =========================
+       MODALS
+    ========================== */
+
+    window.openSignup =
+      function() {
+
+        closeModals();
+
+        document
+          .getElementById("signupModal")
+          .classList.add("active");
+
+        document.body
+          .classList.add("modal-open");
+
+      };
+
+
+    window.openLogin =
+      function() {
+
+        closeModals();
+
+        document
+          .getElementById("loginModal")
+          .classList.add("active");
+
+        document.body
+          .classList.add("modal-open");
+
+      };
+
+
+    window.closeModals =
+      function() {
+
+        document
+          .getElementById("signupModal")
+          .classList.remove("active");
+
+        document
+          .getElementById("loginModal")
+          .classList.remove("active");
+
+        document.body
+          .classList.remove("modal-open");
+
+      };
+
+
+    window.switchToLogin =
+      function() {
+
+        closeModals();
+
+        openLogin();
+
+      };
+
+
+    window.switchToSignup =
+      function() {
+
+        closeModals();
+
+        openSignup();
+
+      };
+
+
+    /* =========================
+       MESSAGE
+    ========================== */
+
+    function showMessage(
+      element,
+      text,
+      type
+    ) {
+
+      element.textContent = text;
+
+      element.className =
+        "form-message " + type;
+
+    }
+
+
+    function clearMessages() {
+
+      signupMessage.className =
+        "form-message";
+
+      signupMessage.textContent = "";
+
+      loginMessage.className =
+        "form-message";
+
+      loginMessage.textContent = "";
+
+    }
+
+
+    /* =========================
+       FIREBASE ERROR
+    ========================== */
+
+    function firebaseErrorMessage(error) {
+
+      switch (error.code) {
+
+        case "auth/email-already-in-use":
+          return "This email is already registered.";
+
+        case "auth/invalid-email":
+          return "Please enter a valid email address.";
+
+        case "auth/weak-password":
+          return "Password is too weak. Use at least 6 characters.";
+
+        case "auth/user-not-found":
+          return "No account was found with this email.";
+
+        case "auth/wrong-password":
+          return "Incorrect password.";
+
+        case "auth/invalid-credential":
+          return "Incorrect email or password.";
+
+        case "auth/too-many-requests":
+          return "Too many attempts. Please try again later.";
+
+        case "auth/network-request-failed":
+          return "Network error. Please check your internet connection.";
+
+        default:
+          return error.message ||
+            "Something went wrong. Please try again.";
+      }
+
+    }
+
+
+    /* =========================
+       SIGN UP
+    ========================== */
+
+    signupForm.addEventListener(
+      "submit",
+      async function(event) {
+
+        event.preventDefault();
+
+        clearMessages();
+
+        const name =
+          document
+            .getElementById("signupName")
+            .value
+            .trim();
+
+        const email =
+          document
+            .getElementById("signupEmail")
+            .value
+            .trim()
+            .toLowerCase();
+
+        const password =
+          document
+            .getElementById("signupPassword")
+            .value;
+
+
+        if (!name) {
+
+          showMessage(
+            signupMessage,
+            "Please enter your full name.",
+            "error"
+          );
+
+          return;
+        }
+
+
+        if (password.length < 6) {
+
+          showMessage(
+            signupMessage,
+            "Password must contain at least 6 characters.",
+            "error"
+          );
+
+          return;
+        }
+
+
+        try {
+
+          showLoading();
+
+          const userCredential =
+            await createUserWithEmailAndPassword(
+              auth,
+              email,
+              password
+            );
+
+
+          const user =
+            userCredential.user;
+
+
+          await updateProfile(
+            user,
+            {
+              displayName: name
+            }
+          );
+
+
+          showMessage(
+            signupMessage,
+            "Account created successfully!",
+            "success"
+          );
+
+
+          document
+            .getElementById("signupForm")
+            .reset();
+
+
+          setTimeout(
+            function() {
+
+              closeModals();
+
+            },
+            1000
+          );
+
+
+        } catch (error) {
+
+          showMessage(
+            signupMessage,
+            firebaseErrorMessage(error),
+            "error"
+          );
+
+        } finally {
+
+          hideLoading();
+
+        }
+
+      }
+    );
+
+
+    /* =========================
+       LOGIN
+    ========================== */
+
+    loginForm.addEventListener(
+      "submit",
+      async function(event) {
+
+        event.preventDefault();
+
+        clearMessages();
+
+        const email =
+          document
+            .getElementById("loginEmail")
+            .value
+            .trim()
+            .toLowerCase();
+
+        const password =
+          document
+            .getElementById("loginPassword")
+            .value;
+
+
+        try {
+
+          showLoading();
+
+          await signInWithEmailAndPassword(
+            auth,
+            email,
+            password
+          );
+
+
+          loginForm.reset();
+
+          closeModals();
+
+
+        } catch (error) {
+
+          showMessage(
+            loginMessage,
+            firebaseErrorMessage(error),
+            "error"
+          );
+
+        } finally {
+
+          hideLoading();
+
+        }
+
+      }
+    );
+
+
+    /* =========================
+       AUTH STATE
+    ========================== */
+
+    onAuthStateChanged(
+      auth,
+      function(user) {
+
+        hideLoading();
+
+
+        if (user) {
+
+          showDashboard(user);
+
+        } else {
+
+          showMainWebsite();
+
+        }
+
+      }
+    );
+
+
+    /* =========================
+       SHOW DASHBOARD
+    ========================== */
+
+    function showDashboard(user) {
+
+      mainWebsite.style.display =
+        "none";
+
+      dashboard.classList.add(
+        "active"
+      );
+
+
+      const name =
+        user.displayName ||
+        "Customer";
+
+
+      dashboardName.textContent =
+        name;
+
+
+      dashboardEmail.textContent =
+        user.email ||
+        "Customer account";
+
+
+      window.scrollTo(
+        0,
+        0
+      );
+
+    }
+
+
+    /* =========================
+       SHOW MAIN WEBSITE
+    ========================== */
+
+    function showMainWebsite() {
+
+      dashboard.classList.remove(
+        "active"
+      );
+
+      mainWebsite.style.display =
+        "block";
+
+
+      window.scrollTo(
+        0,
+        0
+      );
+
+    }
+
+
+    /* =========================
+       LOGOUT
+    ========================== */
+
+    window.logoutUser =
+      async function() {
+
+        try {
+
+          showLoading();
+
+          await signOut(auth);
+
+          showMainWebsite();
+
+        } catch (error) {
+
+          alert(
+            "Unable to logout. Please try again."
+          );
+
+        } finally {
+
+          hideLoading();
+
+        }
+
+      };
+
+
+    /* =========================
+       DASHBOARD SERVICES
+    ========================== */
+
+    window.openService =
+      function(service) {
+
+        alert(
+          service +
+          " service is coming soon."
+        );
+
+      };
+
+
+    /* =========================
+       CLOSE MODAL OUTSIDE
+    ========================== */
+
+    window.addEventListener(
+      "click",
+      function(event) {
+
+        if (
+          event.target.classList.contains(
+            "modal"
+          )
+        ) {
+
+          closeModals();
+
+        }
+
+      }
+    );
+
+
+    /* =========================
+       ESCAPE KEY
+    ========================== */
+
+    document.addEventListener(
+      "keydown",
+      function(event) {
+
+        if (
+          event.key === "Escape"
+        ) {
+
+          closeModals();
+
+        }
+
+      }
+    );
+
+  </script>
+
+</body>
+</html>
